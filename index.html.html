@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Thiên Am Dược — Về miền Thánh dược Minh Không</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', system-ui, sans-serif;
+      --font-label: 'Geist Mono', 'Nunito Sans', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared semantic & focus */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mono-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 500;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      max-width: 18ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-md);
+      max-width: 32ch;
+    }
+
+    .subhead {
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    .muted-prose {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Canopy cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+
+    .card-interactive {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight .prose {
+      color: var(--on-primary-container);
+    }
+
+    /* Almanac Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .season-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .season-btn:hover {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .season-btn.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .season-btn.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .btn-ochre:hover:not(:disabled) {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .btn-pill-tag.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Hero section */
+    .hero-header {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .qr-badge-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .qr-badge-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Audio Storyteller */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chapter-btn {
+      width: 100%;
+      text-align: left;
+      background: rgb(250 246 239 / 0.65);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .chapter-btn:hover {
+      background: var(--background);
+    }
+
+    .chapter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chapter-btn.is-active .mono-label {
+      color: var(--primary-container);
+    }
+
+    .audio-stage {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .speed-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--surface-container-low);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .story-transcript {
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+
+    .transcript-line {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .transcript-line.is-speaking {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section spacing & rhythm */
+    .story-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--border-soft);
+    }
+
+    .two-col-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .two-col-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Herbs atlas */
+    .herb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .herb-tile {
+      background: var(--surface-container-low);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 96px;
+      cursor: pointer;
+      display: grid;
+      justify-items: start;
+      gap: var(--space-sm);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .herb-tile:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+    }
+
+    .herb-tile.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .herb-tile.is-selected .herb-role {
+      color: var(--primary-container);
+    }
+
+    .herb-role {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .herb-detail-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* Team & Quote */
+    .pull-quote {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.65rem);
+      line-height: 1.42;
+      color: var(--on-surface);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .member-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Products */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .product-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .product-card.is-selected {
+      box-shadow: 0 0 0 2px var(--primary), var(--shadow-soft-hover);
+    }
+
+    .product-art {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 132px;
+    }
+
+    /* Usage Guide & Timer */
+    .guide-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .safety-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .timer-box {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .timer-readout {
+      font-family: var(--font-headline);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--primary);
+    }
+
+    /* Green Circular Model */
+    .cycle-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .cycle-svg-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      justify-content: center;
+    }
+
+    .cycle-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .cycle-node:hover {
+      opacity: 0.9;
+    }
+
+    .cycle-step-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .cycle-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .cycle-step-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .cycle-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .cycle-step-btn.is-active .mono-label {
+      color: var(--primary-container);
+    }
+
+    /* Data comparison table */
+    .almanac-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    table.almanac-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .almanac-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+
+    .almanac-table td {
+      padding: var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+
+    .almanac-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Tour Map & Passport */
+    .tour-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .map-canvas {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      min-height: 360px;
+    }
+
+    .station-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .station-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .station-card.is-active {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .station-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Passport Form */
+    .passport-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+
+    .text-area {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .saved-notes-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .note-entry {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--border-soft);
+      padding: var(--space-xl) 0 var(--space-2xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-top-grid,
+      .audio-grid,
+      .two-col-asym,
+      .guide-layout,
+      .cycle-layout,
+      .tour-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .two-col-even,
+      .form-grid,
+      .herb-grid {
+        grid-template-columns: 1fr;
+      }
+      .herb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & QR WELCOME -->
+    <header class="hero-header">
+      <div class="hero-top-grid">
+        <div>
+          <p class="kicker">
+            <i data-lucide="qr-code" aria-hidden="true"></i>
+            <span>Điểm chạm QR Di sản • Đền Thánh Nguyễn — Gia Viễn</span>
+          </p>
+          <h1 class="hero-title">Thiên Am Dược: Về miền Thánh dược Minh Không</h1>
+          <p class="prose" style="margin-top: var(--space-md);">
+            <em>“Đại Hữu sinh vương, Điềm Dương sinh thánh.”</em> Giữa không gian cổ kính của Đền Thánh Nguyễn và dãy núi đá vôi thung lũng Đá Hàn, từng chiếc lá ngải cứu, nhánh quế chi hay đóa trà hoa vàng đều mang trong mình ký ức của người xưa. Hãy lắng nghe câu chuyện di sản và đồng hành cùng năm học sinh Trường THPT Gia Viễn B trên hành trình giữ gìn tinh hoa thảo mộc quê nhà.
+          </p>
+        </div>
+
+        <aside class="qr-badge-card" aria-label="Thông tin điểm quét mã QR">
+          <div class="qr-badge-row">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="60" height="60" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2"></rect>
+              <rect x="10" y="10" width="16" height="16" rx="3" stroke="var(--primary)" stroke-width="2.5"></rect>
+              <rect x="15" y="15" width="6" height="6" rx="1" fill="var(--primary)"></rect>
+              <rect x="38" y="10" width="16" height="16" rx="3" stroke="var(--primary)" stroke-width="2.5"></rect>
+              <rect x="43" y="15" width="6" height="6" rx="1" fill="var(--primary)"></rect>
+              <rect x="10" y="38" width="16" height="16" rx="3" stroke="var(--primary)" stroke-width="2.5"></rect>
+              <rect x="15" y="43" width="6" height="6" rx="1" fill="var(--primary)"></rect>
+              <path d="M36 38 C44 38 50 44 50 52 C42 52 36 46 36 38 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"></path>
+              <path d="M38 50 L48 40" stroke="var(--tertiary)" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <div>
+              <p class="mono-label" style="margin: 0;">QUÉT MÃ – CHẠM VÀO DI SẢN</p>
+              <p class="subhead" style="margin-top: var(--space-xs);">Một sản phẩm – Một câu chuyện quê hương</p>
+            </div>
+          </div>
+          <p class="muted-prose" style="font-size: 0.95rem;">
+            Bạn đang mở trang trải nghiệm tương tác dành riêng cho du khách tham quan Đền Thánh Nguyễn và sử dụng sản phẩm thảo mộc Thiên Am Dược.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="btn-pill-tag is-green">THPT Gia Viễn B</span>
+            <span class="btn-pill-tag">HTX Nguyễn Minh Không</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Canopy Almanac Strip -->
+      <nav class="season-strip" aria-label="Nhịp hành trình bốn trạm">
+        <span class="mono-label">BỐN NHỊP HÀNH TRÌNH • CHỌN ĐỂ DI CHUYỂN</span>
+        <div class="season-cells">
+          <button type="button" class="season-btn is-prep" onclick="jumpToSection('audio-story')">01 Nghe kể chuyện</button>
+          <button type="button" class="season-btn is-prep" onclick="jumpToSection('herbal-heritage')">02 Thảo mộc Đá Hàn</button>
+          <button type="button" class="season-btn is-peak" onclick="jumpToSection('three-products')">03 Ba sản phẩm</button>
+          <button type="button" class="season-btn is-peak" onclick="jumpToSection('green-loop')">04 Tuần hoàn xanh</button>
+          <button type="button" class="season-btn is-peak" onclick="jumpToSection('tour-connect')">05 Tour Minh Không</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: AUDIO STORYTELLER (HIGHLIGHTED LEAF CARD) -->
+    <section id="audio-story" class="card is-leaf-highlight" aria-labelledby="audio-heading">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md); margin-bottom: var(--space-lg);">
+        <div>
+          <p class="kicker" style="color: var(--on-primary-container);">
+            <i data-lucide="headphones" aria-hidden="true"></i>
+            <span>Trải nghiệm kể chuyện di sản bằng âm thanh</span>
+          </p>
+          <h2 id="audio-heading" class="section-title" style="margin-bottom: 0;">Lắng nghe tiếng lòng từ Đền Thánh Nguyễn và Thánh Dược Viên</h2>
+        </div>
+        <div class="mono-label" id="audio-status-chip" style="color: var(--on-primary-container); background: rgb(250 246 239 / 0.72); padding: var(--space-xs) var(--space-md); border-radius: var(--rounded);">
+          Sẵn sàng phát • 4 chương
+        </div>
+      </div>
+
+      <div class="audio-grid">
+        <div class="chapter-list" role="list" aria-label="Danh sách chương kể chuyện">
+          <button type="button" class="chapter-btn is-active" id="chap-btn-0" onclick="selectChapter(0)">
+            <span class="mono-label">CHƯƠNG 01 • 0:35</span>
+            <strong>Khơi nguồn từ mảnh đất sinh Thánh</strong>
+            <span style="font-size: 0.9rem;">Đền Thánh Nguyễn &amp; dấu ấn Thiền sư Nguyễn Minh Không</span>
+          </button>
+          <button type="button" class="chapter-btn" id="chap-btn-1" onclick="selectChapter(1)">
+            <span class="mono-label">CHƯƠNG 02 • 0:30</span>
+            <strong>Nối tiếp truyền thống nơi thung lũng Đá Hàn</strong>
+            <span style="font-size: 0.9rem;">Những buổi điền dã &amp; kinh nghiệm sao phơi của người dân</span>
+          </button>
+          <button type="button" class="chapter-btn" id="chap-btn-2" onclick="selectChapter(2)">
+            <span class="mono-label">CHƯƠNG 03 • 0:44</span>
+            <strong>Thiên Am Dược — Khát vọng tuổi trẻ Gia Viễn B</strong>
+            <span style="font-size: 0.9rem;">Ba dòng sản phẩm thảo mộc &amp; chiếc mã QR kết nối văn hóa</span>
+          </button>
+          <button type="button" class="chapter-btn" id="chap-btn-3" onclick="selectChapter(3)">
+            <span class="mono-label">CHƯƠNG 04 • 0:32</span>
+            <strong>Vòng tuần hoàn xanh &amp; lời mời về Thánh Dược Viên</strong>
+            <span style="font-size: 0.9rem;">Khi bã thảo mộc hóa phân bón nuôi lại cây thuốc quê hương</span>
+          </button>
+        </div>
+
+        <div class="audio-stage">
+          <div>
+            <p class="mono-label" id="active-chapter-meta">CHƯƠNG 01 • KHỞI NGUỒN DI SẢN</p>
+            <h3 id="active-chapter-title" class="subhead" style="margin-top: var(--space-xs);">Khơi nguồn từ mảnh đất sinh Thánh</h3>
+          </div>
+
+          <div class="audio-controls">
+            <button type="button" class="btn btn-primary" id="btn-play-story" onclick="toggleStoryPlayback()">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span id="play-btn-label">Nghe kể chuyện</span>
+            </button>
+            <button type="button" class="btn btn-ochre" id="btn-ambient-music" onclick="toggleAmbientMusic()">
+              <i data-lucide="music" aria-hidden="true"></i>
+              <span id="ambient-btn-label">Bật âm hưởng dân gian</span>
+            </button>
+            <div style="display: grid; gap: 2px;">
+              <label for="voice-speed" class="mono-label" style="font-size: 0.7rem;">NHỊP ĐỌC</label>
+              <select id="voice-speed" class="speed-select" onchange="changeSpeechRate(this.value)">
+                <option value="0.88">0.9x Trầm lắng</option>
+                <option value="1" selected>1.0x Tự nhiên</option>
+                <option value="1.12">1.1x Rõ ràng</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-label="Tiến độ chương kể chuyện">
+            <div class="progress-fill" id="story-progress-bar"></div>
+          </div>
+
+          <div class="story-transcript" id="story-transcript" aria-live="polite">
+            <!-- Rendered by JS -->
+          </div>
+
+          <p class="muted-prose" id="voice-support-note" style="font-size: 0.85rem;">
+            Âm hưởng dân gian ngũ cung được tổng hợp trực tiếp trên trình duyệt cùng giọng kể tiếng Việt đồng bộ từng câu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HERITAGE & DA HAN VALLEY HERB ATLAS -->
+    <section id="herbal-heritage" class="story-section reveal-section" aria-labelledby="heritage-heading">
+      <div>
+        <p class="kicker">
+          <i data-lucide="mountain" aria-hidden="true"></i>
+          <span>Di sản văn hóa &amp; hệ sinh thái thảo dược bản địa</span>
+        </p>
+        <h2 id="heritage-heading" class="section-title">Từ dấu chân Thiền sư Nguyễn Minh Không đến vườn thảo mộc thung lũng Đá Hàn</h2>
+      </div>
+
+      <div class="two-col-asym">
+        <div style="display: grid; gap: var(--space-md);">
+          <p class="prose">
+            Từ bao đời nay, người dân vùng đất Gia Viễn vẫn truyền tụng câu nói đầy tự hào: <em>“Đại Hữu sinh vương, Điềm Dương sinh thánh”</em>. Mảnh đất này gắn liền với cuộc đời và sự nghiệp của <strong>Thiền sư Nguyễn Minh Không</strong> — bậc cao tăng nổi tiếng với những hành trình băng rừng tìm kiếm thảo mộc quý để chữa bệnh, cứu người.
+          </p>
+          <p class="prose">
+            Bước qua cổng Đền Thánh Nguyễn cổ kính, tiến sâu về phía <strong>thung lũng đá Đá Hàn</strong> với những dãy núi đá vôi sừng sững, du khách sẽ bắt gặp khu vườn <strong>Thánh Dược Viên</strong>. Ở nơi ấy, những bài thuốc dân gian và kinh nghiệm sao thuốc, phơi thuốc, cắt thuốc của ông bà, cha mẹ không chỉ là ký ức gia đình, mà là một phần di sản sống động của quê hương.
+          </p>
+          <div class="card">
+            <p class="mono-label" style="margin: 0 0 var(--space-xs) 0;">CẢM HỨNG TÊN GỌI</p>
+            <h3 class="subhead" style="margin-bottom: var(--space-sm);">Vì sao là “Thiên Am Dược”?</h3>
+            <p class="muted-prose" style="font-size: 0.96rem;">
+              Từ những chuyến điền dã học hỏi cách nhận biết, thu hái và phân loại cây thuốc cùng bà con địa phương tại khu vườn Thiên Am Dược, nhóm học sinh đã chọn cái tên <strong>Thiên Am Dược</strong> như lời tri ân gửi tới Thiền sư Nguyễn Minh Không và thiên nhiên thuần khiết của thung lũng Đá Hàn.
+            </p>
+          </div>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead">Sáu vị thảo mộc chủ đạo tại Thánh Dược Viên</h3>
+            <span class="mono-label">CHẠM ĐỂ KHÁM PHÁ TỪNG VỊ</span>
+          </div>
+
+          <div class="herb-grid" role="tablist" aria-label="Danh mục sáu loại thảo mộc">
+            <button type="button" class="herb-tile is-selected" id="herb-btn-0" onclick="selectHerb(0)">
+              <span class="mono-label">01</span>
+              <strong>Ngải cứu</strong>
+              <span class="herb-role">Ấm áp, dịu nhẹ</span>
+            </button>
+            <button type="button" class="herb-tile" id="herb-btn-1" onclick="selectHerb(1)">
+              <span class="mono-label">02</span>
+              <strong>Gừng</strong>
+              <span class="herb-role">Cay ấm tự nhiên</span>
+            </button>
+            <button type="button" class="herb-tile" id="herb-btn-2" onclick="selectHerb(2)">
+              <span class="mono-label">03</span>
+              <strong>Quế chi</strong>
+              <span class="herb-role">Hương gỗ nồng nàn</span>
+            </button>
+            <button type="button" class="herb-tile" id="herb-btn-3" onclick="selectHerb(3)">
+              <span class="mono-label">04</span>
+              <strong>Sả</strong>
+              <span class="herb-role">Thanh mát, sảng khoái</span>
+            </button>
+            <button type="button" class="herb-tile" id="herb-btn-4" onclick="selectHerb(4)">
+              <span class="mono-label">05</span>
+              <strong>Lá lốt</strong>
+              <span class="herb-role">Thân thuộc vườn nhà</span>
+            </button>
+            <button type="button" class="herb-tile" id="herb-btn-5" onclick="selectHerb(5)">
+              <span class="mono-label">06</span>
+              <strong>Trà hoa vàng</strong>
+              <span class="herb-role">Tinh túy núi đá vôi</span>
+            </button>
+          </div>
+
+          <div class="herb-detail-panel" id="herb-detail-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: YOUTH STARTUP & HTX COLLABORATION -->
+    <section id="startup-team" class="story-section reveal-section" aria-labelledby="team-heading">
+      <div>
+        <p class="kicker">
+          <i data-lucide="sprout" aria-hidden="true"></i>
+          <span>Dự án khởi nghiệp học đường • Trường THPT Gia Viễn B</span>
+        </p>
+        <h2 id="team-heading" class="section-title">Năm người trẻ Trường THPT Gia Viễn B cùng Hợp tác xã Nguyễn Minh Không viết tiếp câu chuyện quê nhà</h2>
+      </div>
+
+      <div class="pull-quote">
+        <p class="mono-label" style="margin: 0;">THÔNG ĐIỆP ĐỒNG THANH TỪ CỔNG ĐỀN THÁNH NGUYỄN</p>
+        <blockquote>
+          “Chung niềm đam mê — Chung khát vọng sáng tạo — Cùng lan tỏa tinh hoa thảo dược quê hương! Chúng em là THIÊN AM DƯỢC — Trường THPT Gia Viễn B!”
+        </blockquote>
+        <p class="muted-prose" style="font-size: 0.96rem;">
+          Khởi nguồn từ những giờ trải nghiệm ngâm chân, xông thảo mộc ngay trong lớp học và phòng làm việc của thầy cô Trường THPT Gia Viễn B, dự án từng bước kết nối cộng đồng qua Fanpage, TikTok Thiên Am Dược và trở thành cầu nối đưa khách thập phương về gần hơn với di sản địa phương.
+        </p>
+      </div>
+
+      <div class="team-grid">
+        <article class="member-card">
+          <span class="mono-label">THÀNH VIÊN 01</span>
+          <h3 class="subhead">Bùi Thị Trà My</h3>
+          <p class="muted-prose" style="font-size: 0.94rem;">Thành viên nhóm Thiên Am Dược — cùng tập thể lan tỏa hình ảnh và câu chuyện dự án.</p>
+        </article>
+        <article class="member-card">
+          <span class="mono-label">THÀNH VIÊN 02</span>
+          <h3 class="subhead">Nguyễn Hoài Anh</h3>
+          <p class="muted-prose" style="font-size: 0.94rem;">Nghiên cứu và phát triển ý tưởng dự án, phối hợp chuẩn hóa các dòng sản phẩm thảo mộc.</p>
+        </article>
+        <article class="member-card">
+          <span class="mono-label">THÀNH VIÊN 03</span>
+          <h3 class="subhead">Đinh Thanh Hằng</h3>
+          <p class="muted-prose" style="font-size: 0.94rem;">Đồng hành trong hành trình kết nối cộng đồng và lan tỏa giá trị thảo dược quê hương.</p>
+        </article>
+        <article class="member-card">
+          <span class="mono-label">THÀNH VIÊN 04</span>
+          <h3 class="subhead">Đỗ Gia Linh</h3>
+          <p class="muted-prose" style="font-size: 0.94rem;">Góp sức xây dựng quy trình và hoàn thiện diện mạo thân thiện cho từng sản phẩm.</p>
+        </article>
+        <article class="member-card">
+          <span class="mono-label">THÀNH VIÊN 05</span>
+          <h3 class="subhead">Bùi Hoàng Anh</h3>
+          <p class="muted-prose" style="font-size: 0.94rem;">Cùng các bạn hiện thực hóa ý tưởng khởi nghiệp học đường gắn với di sản địa phương.</p>
+        </article>
+      </div>
+
+      <div class="card" style="display: grid; gap: var(--space-sm);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <h3 class="subhead">Mô hình liên kết bền vững cùng HTX Nguyễn Minh Không</h3>
+          <span class="btn-pill-tag is-green">Liên kết hộ trồng dược liệu</span>
+        </div>
+        <p class="prose">
+          Không dừng ở một bài học khởi nghiệp trong nhà trường, nhóm Thiên Am Dược trực tiếp hợp tác cùng <strong>Hợp tác xã Nguyễn Minh Không</strong> và các hộ trồng dược liệu địa phương. Nhóm cùng bà con xây dựng tiêu chí lựa chọn, thu hái, sao phơi và phân loại nguyên liệu sạch — vừa bảo đảm chất lượng đồng đều, tối ưu chi phí, vừa mở thêm sinh kế bền vững ngay trên đồng đất quê hương.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THREE FLAGSHIP PRODUCTS & SAFE USAGE GUIDE -->
+    <section id="three-products" class="story-section reveal-section" aria-labelledby="products-heading">
+      <div>
+        <p class="kicker">
+          <i data-lucide="package-open" aria-hidden="true"></i>
+          <span>Ba dòng sản phẩm chủ đạo &amp; cẩm nang sử dụng</span>
+        </p>
+        <h2 id="products-heading" class="section-title">Ba trải nghiệm thảo mộc mộc mạc cho không gian sống và phút giây thư thái</h2>
+        <p class="muted-prose">
+          Điểm mới của Thiên Am Dược nằm ở thiết kế <strong>dạng túi lọc tiện lợi</strong> và <strong>túi thơm có thể tái sử dụng</strong>, giúp tinh hoa thảo mộc truyền thống hòa nhịp tự nhiên vào đời sống hiện đại. Chọn một sản phẩm bên dưới để xem hướng dẫn sử dụng chi tiết.
+        </p>
+      </div>
+
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <article class="product-card is-selected" id="prod-card-0">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="product-art">
+              <svg width="130" height="106" viewBox="0 0 130 106" fill="none" aria-hidden="true">
+                <path d="M48 22 C48 14 82 14 82 22 L76 32 L54 32 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"></path>
+                <path d="M44 32 L86 32 C94 46 98 76 86 92 C74 96 56 96 44 92 C32 76 36 46 44 32 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.2"></path>
+                <path d="M48 34 C58 38 72 38 82 34" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M65 48 C72 52 74 64 65 72 C56 64 58 52 65 48 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"></path>
+                <line x1="65" y1="53" x2="65" y2="70" stroke="var(--primary)" stroke-width="1.5"></line>
+              </svg>
+            </div>
+            <div>
+              <span class="btn-pill-tag">Tái sử dụng • Hương không gian</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Túi thơm “Thiện”</h3>
+              <p class="muted-prose" style="margin-top: var(--space-xs); font-size: 0.96rem;">
+                Mang hương thơm thảo mộc dịu nhẹ giúp không gian phòng ngủ, bàn học, tủ đồ thêm dễ chịu, đồng thời gửi gắm thông điệp về lối sống tích thiện mỗi ngày.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="selectProduct(0)">Xem cách dùng &amp; bảo quản</button>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card" id="prod-card-1">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="product-art">
+              <svg width="130" height="106" viewBox="0 0 130 106" fill="none" aria-hidden="true">
+                <path d="M46 22 C44 15 52 10 50 4" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M65 20 C63 13 71 8 69 2" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M84 22 C82 15 90 10 88 4" stroke="var(--tertiary)" stroke-width="2" stroke-linecap="round"></path>
+                <rect x="34" y="34" width="62" height="58" rx="10" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.2"></rect>
+                <path d="M34 50 L96 50" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3"></path>
+                <circle cx="65" cy="69" r="11" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.8"></circle>
+                <path d="M65 62 C69 66 69 72 65 76 C61 72 61 66 65 62 Z" fill="var(--primary)"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="btn-pill-tag is-green">Túi lọc tiện lợi • Xông thư giãn</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Gói xông “Thiện – Thông – Thảo”</h3>
+              <p class="muted-prose" style="margin-top: var(--space-xs); font-size: 0.96rem;">
+                Phối trộn tinh tế các thảo mộc quê hương trong túi lọc gọn gàng, hướng đến trải nghiệm xông ấm giúp giải tỏa căng thẳng sau những giờ học tập và làm việc.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="selectProduct(1)">Xem hướng dẫn xông an toàn</button>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card" id="prod-card-2">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="product-art">
+              <svg width="130" height="106" viewBox="0 0 130 106" fill="none" aria-hidden="true">
+                <path d="M26 56 L104 56 L94 86 C92 92 86 94 78 94 L52 94 C44 94 38 92 36 86 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.2"></path>
+                <path d="M32 64 C44 60 56 68 66 64 C76 60 88 68 98 64" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round"></path>
+                <rect x="52" y="26" width="26" height="32" rx="4" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"></rect>
+                <line x1="65" y1="12" x2="65" y2="26" stroke="var(--tertiary)" stroke-width="1.8"></line>
+                <circle cx="65" cy="11" r="4" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"></circle>
+              </svg>
+            </div>
+            <div>
+              <span class="btn-pill-tag is-green">Túi lọc tiện lợi • Chăm sóc đôi chân</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);">Ngâm chân “Thiên Am Dược”</h3>
+              <p class="muted-prose" style="margin-top: var(--space-xs); font-size: 0.96rem;">
+                Dành cho những bước chân vừa dạo quanh Đền Thánh Nguyễn và thung lũng Đá Hàn, mang lại cảm giác thư thái, dễ chịu sau một ngày dài di chuyển.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="selectProduct(2)">Xem hướng dẫn ngâm chân</button>
+        </article>
+      </div>
+
+      <!-- Interactive Usage Guide & Timer -->
+      <div class="card guide-layout" id="product-guide-panel" aria-live="polite">
+        <div id="guide-steps-container" style="display: grid; gap: var(--space-md);">
+          <!-- Populated by JS -->
+        </div>
+
+        <aside class="timer-box" aria-label="Đồng hồ hẹn giờ thư giãn thảo mộc">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="mono-label">ĐỒNG HỒ THƯ GIÃN</span>
+            <span class="btn-pill-tag" id="timer-product-badge">Túi thơm “Thiện”</span>
+          </div>
+          <div class="timer-readout" id="timer-display">10:00</div>
+          <p class="muted-prose" id="timer-caption" style="font-size: 0.92rem;">
+            Đặt thời gian hít thở hương thảo mộc hoặc ngâm chân thư thái ngay tại nhà.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-primary" id="btn-timer-toggle" onclick="toggleRitualTimer()">
+              <i data-lucide="timer" aria-hidden="true"></i>
+              <span id="timer-btn-label">Bắt đầu đếm giờ</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="resetRitualTimer()">Đặt lại</button>
+          </div>
+          <p class="mono-label" id="timer-status-msg" style="margin: 0; color: var(--primary);"></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 5: GREEN CIRCULAR MODEL -->
+    <section id="green-loop" class="story-section reveal-section" aria-labelledby="green-heading">
+      <div>
+        <p class="kicker">
+          <i data-lucide="recycle" aria-hidden="true"></i>
+          <span>Tác động bền vững &amp; mô hình vòng tuần hoàn xanh</span>
+        </p>
+        <h2 id="green-heading" class="section-title">Giá trị không khép lại khi sản phẩm đến tay bạn — Bã thảo mộc trở về nuôi xanh Thánh Dược Viên</h2>
+      </div>
+
+      <div class="cycle-layout">
+        <div class="cycle-svg-wrap">
+          <svg width="360" height="360" viewBox="0 0 360 360" fill="none" role="img" aria-label="Sơ đồ 5 chặng vòng tuần hoàn xanh Thiên Am Dược">
+            <!-- Outer circular track -->
+            <circle cx="180" cy="180" r="118" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 6"></circle>
+            <!-- Center emblem -->
+            <circle cx="180" cy="180" r="52" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></circle>
+            <text x="180" y="174" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="15" font-weight="600">Vòng tròn</text>
+            <text x="180" y="194" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-headline)" font-size="15" font-weight="600">Xanh</text>
+
+            <!-- 5 Interactive Nodes -->
+            <g class="cycle-node" id="cycle-node-0" onclick="selectCycleStep(0)" onkeydown="handleKeyActivate(event, selectCycleStep, 0)" tabindex="0" role="button" aria-label="Chặng 1: Thánh Dược Viên và HTX Nguyễn Minh Không">
+              <circle cx="180" cy="62" r="32" fill="var(--primary)" stroke="var(--background)" stroke-width="3"></circle>
+              <text x="180" y="58" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="600">01</text>
+              <text x="180" y="73" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-body)" font-size="10.5" font-weight="700">Thu hái</text>
+            </g>
+
+            <g class="cycle-node" id="cycle-node-1" onclick="selectCycleStep(1)" onkeydown="handleKeyActivate(event, selectCycleStep, 1)" tabindex="0" role="button" aria-label="Chặng 2: Bao bì giấy kraft và túi vải">
+              <circle cx="292" cy="144" r="32" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2.5"></circle>
+              <text x="292" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">02</text>
+              <text x="292" y="155" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="700">Bao bì</text>
+            </g>
+
+            <g class="cycle-node" id="cycle-node-2" onclick="selectCycleStep(2)" onkeydown="handleKeyActivate(event, selectCycleStep, 2)" tabindex="0" role="button" aria-label="Chặng 3: Du khách trải nghiệm sản phẩm">
+              <circle cx="249" cy="276" r="32" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2.5"></circle>
+              <text x="249" y="272" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">03</text>
+              <text x="249" y="287" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="700">Trải nghiệm</text>
+            </g>
+
+            <g class="cycle-node" id="cycle-node-3" onclick="selectCycleStep(3)" onkeydown="handleKeyActivate(event, selectCycleStep, 3)" tabindex="0" role="button" aria-label="Chặng 4: Tận dụng bã thảo mộc làm phân bón">
+              <circle cx="111" cy="276" r="32" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2.5"></circle>
+              <text x="111" y="272" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">04</text>
+              <text x="111" y="287" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="700">Bã thảo mộc</text>
+            </g>
+
+            <g class="cycle-node" id="cycle-node-4" onclick="selectCycleStep(4)" onkeydown="handleKeyActivate(event, selectCycleStep, 4)" tabindex="0" role="button" aria-label="Chặng 5: Bón tiếp cho cây thuốc Thánh Dược Viên">
+              <circle cx="68" cy="144" r="32" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2.5"></circle>
+              <text x="68" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">05</text>
+              <text x="68" y="155" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="10.5" font-weight="700">Hoàn nguyên</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="cycle-step-list" role="tablist" aria-label="Năm chặng vòng tuần hoàn xanh">
+            <button type="button" class="cycle-step-btn is-active" id="cycle-btn-0" onclick="selectCycleStep(0)">
+              <span><strong>01. Nguồn nguyên liệu chuẩn tại Thánh Dược Viên</strong></span>
+              <span class="mono-label">HTX MINH KHÔNG</span>
+            </button>
+            <button type="button" class="cycle-step-btn" id="cycle-btn-1" onclick="selectCycleStep(1)">
+              <span><strong>02. Bao bì giấy kraft, túi vải &amp; túi lọc tiện lợi</strong></span>
+              <span class="mono-label">GIẢM NHỰA</span>
+            </button>
+            <button type="button" class="cycle-step-btn" id="cycle-btn-2" onclick="selectCycleStep(2)">
+              <span><strong>03. Trải nghiệm thư giãn &amp; tái sử dụng túi thơm</strong></span>
+              <span class="mono-label">DU KHÁCH</span>
+            </button>
+            <button type="button" class="cycle-step-btn" id="cycle-btn-3" onclick="selectCycleStep(3)">
+              <span><strong>04. Tận dụng bã ngâm chân, bã xông làm phân bón</strong></span>
+              <span class="mono-label">Ủ HỮU CƠ</span>
+            </button>
+            <button type="button" class="cycle-step-btn" id="cycle-btn-4" onclick="selectCycleStep(4)">
+              <span><strong>05. Bón lại cho cây dược liệu trong Thánh Dược Viên</strong></span>
+              <span class="mono-label">VỀ ĐẤT MẸ</span>
+            </button>
+          </div>
+
+          <div class="card-interactive" id="cycle-detail-box" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="almanac-table-wrap">
+        <table class="almanac-table">
+          <thead>
+            <tr>
+              <th>Khía cạnh thiết kế</th>
+              <th>Cách làm thông thường</th>
+              <th>Giải pháp xanh của Thiên Am Dược</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bao bì ngoài</strong></td>
+              <td>Túi nilon hoặc hộp nhựa dùng một lần</td>
+              <td><strong>Giấy kraft</strong> thân thiện môi trường kết hợp <strong>túi vải</strong> mộc mạc</td>
+            </tr>
+            <tr>
+              <td><strong>Vòng đời túi thơm</strong></td>
+              <td>Bỏ đi sau khi phai mùi</td>
+              <td>Túi thơm “Thiện” thiết kế để <strong>tái sử dụng</strong> nhiều lần</td>
+            </tr>
+            <tr>
+              <td><strong>Bã thảo mộc sau ngâm / xông</strong></td>
+              <td>Xử lý như rác thải sinh hoạt thông thường</td>
+              <td>Tận dụng làm <strong>phân bón cây xanh</strong> và bón lại cho cây thuốc tại Thánh Dược Viên</td>
+            </tr>
+            <tr>
+              <td><strong>Kết nối thông tin</strong></td>
+              <td>Tờ rơi giấy in rời dễ thất lạc</td>
+              <td><strong>Mã QR</strong> trên bao bì: xem hướng dẫn an toàn &amp; nghe kể chuyện di sản</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: TOUR CONNECTION & VISITOR PASSPORT -->
+    <section id="tour-connect" class="story-section reveal-section" aria-labelledby="tour-heading">
+      <div>
+        <p class="kicker">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>Kết nối tour du lịch văn hóa – sinh thái</span>
+        </p>
+        <h2 id="tour-heading" class="section-title">Hành trình “Về miền Thánh dược Minh Không” — Kết nối di sản, lan tỏa tinh hoa quê hương</h2>
+        <p class="muted-prose">
+          Chạm vào từng trạm trên bản đồ để xem gợi ý trải nghiệm thực tế và đánh dấu các điểm bạn đã ghé thăm trong chuyến đi hôm nay.
+        </p>
+      </div>
+
+      <div class="tour-layout">
+        <div class="map-canvas">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <span class="mono-label">BẢN ĐỒ HÀNH TRÌNH 4 TRẠM</span>
+            <span class="btn-pill-tag is-green" id="passport-progress-badge">Đã ghé 0 / 4 trạm</span>
+          </div>
+
+          <svg viewBox="0 0 540 320" width="100%" height="auto" style="min-height: 260px; border-radius: var(--rounded); background: var(--background);" role="img" aria-label="Bản đồ minh họa 4 điểm dừng tour Về miền Thánh dược Minh Không">
+            <!-- Limestone karst backdrop (Da Han Valley) -->
+            <path d="M20 220 L85 110 L145 185 L220 78 L305 170 L380 95 L460 180 L520 135 L520 295 L20 295 Z" fill="var(--surface-container-low)"></path>
+            <path d="M180 220 L255 128 L335 205 L425 118 L515 210 L515 295 L180 295 Z" fill="var(--surface-container)" opacity="0.7"></path>
+
+            <!-- Gentle river / stream -->
+            <path d="M15 268 C110 245 190 292 290 258 C380 228 455 265 525 248" stroke="var(--data-4)" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.45"></path>
+
+            <!-- Connecting dashed route -->
+            <path d="M88 214 C135 165 180 150 226 146 C280 140 320 192 362 186 C408 180 432 132 456 118" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="7 6" fill="none"></path>
+
+            <!-- Station 1: Den Thanh Nguyen -->
+            <g class="cycle-node" onclick="selectTourStation(0)" onkeydown="handleKeyActivate(event, selectTourStation, 0)" tabindex="0" role="button" aria-label="Trạm 1: Đền Thánh Nguyễn">
+              <circle cx="88" cy="214" r="22" fill="var(--primary)" stroke="var(--background)" stroke-width="3" id="map-dot-0"></circle>
+              <text x="88" y="219" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="13" font-weight="600">1</text>
+              <text x="88" y="252" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Đền Thánh Nguyễn</text>
+            </g>
+
+            <!-- Station 2: Thung lung Da Han -->
+            <g class="cycle-node" onclick="selectTourStation(1)" onkeydown="handleKeyActivate(event, selectTourStation, 1)" tabindex="0" role="button" aria-label="Trạm 2: Thung lũng đá Đá Hàn">
+              <circle cx="226" cy="146" r="22" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2.5" id="map-dot-1"></circle>
+              <text x="226" y="151" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="600">2</text>
+              <text x="226" y="114" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Thung lũng Đá Hàn</text>
+            </g>
+
+            <!-- Station 3: Thanh Duoc Vien -->
+            <g class="cycle-node" onclick="selectTourStation(2)" onkeydown="handleKeyActivate(event, selectTourStation, 2)" tabindex="0" role="button" aria-label="Trạm 3: Thánh Dược Viên">
+              <circle cx="362" cy="186" r="22" fill="var(--surface-container-high)" stroke="var(--primary)" stroke-width="2.5" id="map-dot-2"></circle>
+              <text x="362" y="191" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="600">3</text>
+              <text x="362" y="224" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Thánh Dược Viên</text>
+            </g>
+
+            <!-- Station 4: Khong gian Thien Am Duoc -->
+            <g class="cycle-node" onclick="selectTourStation(3)" onkeydown="handleKeyActivate(event, selectTourStation, 3)" tabindex="0" role="button" aria-label="Trạm 4: Không gian Thiên Am Dược">
+              <circle cx="456" cy="118" r="22" fill="var(--surface-container-high)" stroke="var(--tertiary)" stroke-width="2.5" id="map-dot-3"></circle>
+              <text x="456" y="123" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="600">4</text>
+              <text x="444" y="86" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="700">Thiên Am Dược</text>
+            </g>
+          </svg>
+
+          <p class="muted-prose" style="font-size: 0.9rem;">
+            Lộ trình kết nối di tích lịch sử — cảnh quan núi đá vôi — vườn dược liệu HTX Nguyễn Minh Không — không gian trải nghiệm sản phẩm học đường.
+          </p>
+        </div>
+
+        <div class="station-list" id="tour-station-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Visitor Passport & Reflection Persistence -->
+      <div class="passport-panel" aria-labelledby="passport-heading">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--space-md);">
+          <div>
+            <p class="mono-label" style="margin: 0 0 var(--space-xs) 0;">NHẬT KÝ DU KHÁCH &amp; LƯU DẤU HÀNH TRÌNH</p>
+            <h3 id="passport-heading" class="subhead">Gửi lại một lời nhắn cho Thiên Am Dược và tải cẩm nang chuyến đi</h3>
+          </div>
+          <button type="button" class="btn btn-ochre" onclick="exportTravelHandbook()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Tải cẩm nang thảo mộc (.txt)</span>
+          </button>
+        </div>
+
+        <form onsubmit="saveVisitorReflection(event)" style="display: grid; gap: var(--space-md);">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="visitor-name" class="field-label">Tên du khách hoặc đoàn tham quan</label>
+              <input type="text" id="visitor-name" class="text-input" placeholder="Ví dụ: Cô Minh — Đoàn Hà Nội">
+            </div>
+            <div class="field-group">
+              <label for="visitor-fav" class="field-label">Sản phẩm bạn ấn tượng nhất</label>
+              <select id="visitor-fav" class="speed-select" style="width: 100%;">
+                <option value="Túi thơm “Thiện”">Túi thơm “Thiện”</option>
+                <option value="Gói xông “Thiện – Thông – Thảo”">Gói xông “Thiện – Thông – Thảo”</option>
+                <option value="Ngâm chân “Thiên Am Dược”">Ngâm chân “Thiên Am Dược”</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="visitor-note" class="field-label">Cảm nhận sau khi nghe kể chuyện di sản hoặc trải nghiệm sản phẩm</label>
+            <textarea id="visitor-note" class="text-area" placeholder="Chia sẻ đôi lời động viên dành cho 5 học sinh THPT Gia Viễn B và bà con HTX Nguyễn Minh Không..."></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="bookmark-check" aria-hidden="true"></i>
+              <span>Lưu vào nhật ký chuyến đi</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-passport" onclick="resetPassportState(this)">Đặt lại dấu chân</button>
+          </div>
+          <div id="passport-feedback" class="status-banner" role="status"></div>
+        </form>
+
+        <div id="saved-notes-container" style="display: grid; gap: var(--space-sm);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & SOURCES -->
+    <footer class="site-footer">
+      <h2 class="subhead" style="color: var(--primary);">Thiên Am Dược — Gìn giữ tinh hoa, nâng tầm thảo dược</h2>
+      <p class="muted-prose" style="font-size: 0.95rem;">
+        Trang trải nghiệm QR tương tác kết nối di sản Đền Thánh Nguyễn, thung lũng đá Đá Hàn, vườn dược liệu Thánh Dược Viên và tour “Về miền Thánh dược Minh Không”. Nội dung được xây dựng từ hồ sơ dự án khởi nghiệp học đường <em>Thiên Am Dược</em> của nhóm học sinh Trường THPT Gia Viễn B hợp tác cùng Hợp tác xã Nguyễn Minh Không.
+      </p>
+      <p class="mono-label" style="margin: 0;">
+        KẾT NỐI CỘNG ĐỒNG: FANPAGE &amp; TIKTOK THIÊN AM DƯỢC • TRƯỜNG THPT GIA VIỄN B
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA CATALOG (Strictly grounded in user source material)
+       ========================================================================= */
+    const STORY_CHAPTERS = [
+      {
+        meta: `CHƯƠNG 01 • KHỞI NGUỒN DI SẢN`,
+        title: `Khơi nguồn từ mảnh đất sinh Thánh`,
+        lines: [
+          `“Đại Hữu sinh vương, Điềm Dương sinh thánh”.`,
+          `Trên mảnh đất quê hương gắn liền với cuộc đời và sự nghiệp của Thiền sư Nguyễn Minh Không, những giá trị văn hóa và tri thức y dược dân gian vẫn luôn được gìn giữ qua bao thế hệ.`,
+          `Từ mái Đền Thánh Nguyễn cổ kính đến những khu vườn thân thuộc, bao loài thảo dược quý đã được ông bà, cha mẹ chắt chiu, sử dụng và lưu truyền trong đời sống hằng ngày.`
+        ]
+      },
+      {
+        meta: `CHƯƠNG 02 • THUNG LŨNG ĐÁ HÀN`,
+        title: `Nối tiếp truyền thống nơi thung lũng Đá Hàn`,
+        lines: [
+          `Cái tên Thiên Am Dược bắt nguồn từ niềm cảm hứng về Thiền sư Nguyễn Minh Không và những câu chuyện về hành trình tìm kiếm thảo mộc chữa bệnh, cứu người.`,
+          `Trong những chuyến điền dã giữa thung lũng đá Đá Hàn và núi đá vôi hùng vĩ, chúng em được các cô, các bác người dân địa phương hướng dẫn cách nhận biết, thu hái, sao phơi và phân loại từng vị thuốc.`,
+          `Những bài thuốc dân gian ấy không chỉ là tài sản của mỗi gia đình, mà là một phần di sản văn hóa đáng trân trọng của quê hương.`
+        ]
+      },
+      {
+        meta: `CHƯƠNG 03 • TUỔI TRẺ GIA VIỄN B`,
+        title: `Thiên Am Dược — Khát vọng tuổi trẻ Gia Viễn B`,
+        lines: [
+          `Từ tình yêu quê hương, năm học sinh Trường THPT Gia Viễn B — Trà My, Hoài Anh, Thanh Hằng, Gia Linh và Hoàng Anh — đã cùng nhau hình thành dự án khởi nghiệp học đường Thiên Am Dược.`,
+          `Nhóm phối hợp các thảo mộc như ngải cứu, gừng, quế chi, sả, lá lốt, trà hoa vàng để tạo nên ba dòng sản phẩm: Túi thơm “Thiện”, Gói xông “Thiện – Thông – Thảo” và Ngâm chân “Thiên Am Dược”.`,
+          `Mỗi sản phẩm đều gắn mã QR: chỉ một thao tác quét mã, người dùng sẽ nắm rõ hướng dẫn an toàn và chạm vào câu chuyện quê hương.`
+        ]
+      },
+      {
+        meta: `CHƯƠNG 04 • VÒNG TUẦN HOÀN XANH`,
+        title: `Vòng tuần hoàn xanh & lời mời về Thánh Dược Viên`,
+        lines: [
+          `Với Thiên Am Dược, giá trị của sản phẩm không kết thúc khi được trao đến tay người dùng, mà tiếp tục được vun đắp từ trách nhiệm với thiên nhiên và cộng đồng.`,
+          `Từ bao bì giấy kraft, túi vải thân thiện môi trường đến việc tận dụng bã thảo mộc sau ngâm làm phân bón chăm bón lại cây dược liệu trong Thánh Dược Viên cùng HTX Nguyễn Minh Không.`,
+          `Mời bạn bước vào hành trình “Về miền Thánh dược Minh Không” — để vừa thăm di sản, vừa cảm nhận trọn vẹn hương sắc thảo mộc quê nhà.`
+        ]
+      }
+    ];
+
+    const HERBS = [
+      {
+        name: `Ngải cứu`,
+        part: `Lá và ngọn non thu hái, phơi khô tự nhiên`,
+        aroma: `Mùi thơm nồng ấm, thân thuộc của đồng quê Bắc Bộ`,
+        products: `Gói xông “Thiện – Thông – Thảo”, Ngâm chân “Thiên Am Dược”`,
+        craftNote: `Được các bà, các chị lựa chọn kỹ lưỡng, phơi râm giữ sắc và hương thơm tự nhiên trước khi phối trộn cùng gừng và lá lốt.`,
+        svgIcon: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 42 V10" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/><path d="M24 28 C16 26 11 21 10 16 C16 17 20 20 24 25" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/><path d="M24 24 C32 22 37 17 38 12 C32 13 28 16 24 21" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.8"/><path d="M24 17 C18 14 15 10 16 6 C20 8 22 11 24 15" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.6"/></svg>`
+      },
+      {
+        name: `Gừng`,
+        part: `Củ gừng già chọn lọc, rửa sạch, thái lát và sao khô`,
+        aroma: `Vị cay ấm nhẹ nhàng, lan tỏa nhanh trong nước nóng`,
+        products: `Ngâm chân “Thiên Am Dược”, Gói xông “Thiện – Thông – Thảo”`,
+        craftNote: `Được sơ chế sạch vỏ, thái mỏng và phơi sấy đúng độ để giữ trọn hương ấm khi hãm túi lọc.`,
+        svgIcon: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 31 C10 24 16 19 22 22 C25 16 33 17 34 24 C39 24 40 31 35 34 C30 37 15 37 12 31 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/><path d="M24 17 L24 8 M24 12 L30 8" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        name: `Quế chi`,
+        part: `Vỏ cành quế sấy khô, bẻ vụn vừa cỡ túi lọc`,
+        aroma: `Hương gỗ ngọt dịu, ấm áp và lưu hương lâu`,
+        products: `Túi thơm “Thiện”, Ngâm chân “Thiên Am Dược”`,
+        craftNote: `Phối hợp với tỷ lệ cân đối để tạo nốt hương nền trầm ấm, giúp không gian trở nên tĩnh tại và dễ chịu.`,
+        svgIcon: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="11" y="16" width="26" height="9" rx="4.5" transform="rotate(-18 24 20)" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/><rect x="13" y="26" width="24" height="8" rx="4" transform="rotate(10 24 30)" fill="var(--surface-container)" stroke="var(--tertiary)" stroke-width="2"/></svg>`
+      },
+      {
+        name: `Sả`,
+        part: `Thân và lá sả cắt khúc, phơi khô thoáng khí`,
+        aroma: `Hương chanh thảo mộc tươi sáng, thanh khiết`,
+        products: `Gói xông “Thiện – Thông – Thảo”, Túi thơm “Thiện”`,
+        craftNote: `Mang lại cảm giác sảng khoái ngay từ những giây đầu tiên khi hơi ấm bốc lên hoặc khi treo túi thơm trong phòng.`,
+        svgIcon: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M20 40 L18 14 C18 10 21 8 23 12 L25 40" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/><path d="M26 40 L29 11 C30 8 33 10 32 14 L29 40" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/><path d="M18 26 C12 22 10 15 11 9" stroke="var(--tertiary)" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      },
+      {
+        name: `Lá lốt`,
+        part: `Lá bánh tẻ sạch từ vườn nhà, cắt nhỏ và phơi khô`,
+        aroma: `Hương thơm đặc trưng, mộc mạc và gần gũi`,
+        products: `Ngâm chân “Thiên Am Dược”`,
+        craftNote: `Là loài cây gắn bó mật thiết trong tri thức dân gian địa phương, góp phần tạo nên cảm giác thư thái cho đôi chân sau ngày dài.`,
+        svgIcon: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 10 C35 12 40 22 36 31 C33 38 24 41 24 41 C24 41 15 38 12 31 C8 22 13 12 24 10 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/><path d="M24 13 V39 M24 22 C19 20 16 21 14 23 M24 26 C29 24 32 25 34 27" stroke="var(--primary)" stroke-width="1.6" stroke-linecap="round"/></svg>`
+      },
+      {
+        name: `Trà hoa vàng`,
+        part: `Hoa và lá trà thu hái cẩn thận tại vùng núi đá vôi`,
+        aroma: `Hương hoa thanh tao, dịu nhẹ`,
+        products: `Túi thơm “Thiện”, bộ thảo mộc đặc trưng vùng Đá Hàn`,
+        craftNote: `Điểm nhấn quý giá của hệ sinh thái núi đá vôi địa phương, được nhóm học sinh và HTX Nguyễn Minh Không trân trọng gìn giữ.`,
+        svgIcon: `<svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="22" r="11" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/><circle cx="24" cy="22" r="4" fill="var(--tertiary)"/><path d="M24 33 V42 M24 37 C19 36 16 33 15 30" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/></svg>`
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        name: `Túi thơm “Thiện”`,
+        badge: `Tái sử dụng • Không gian sống`,
+        minutes: 10,
+        timerDesc: `Dành 10 phút hít thở chậm rãi bên hương thơm thảo mộc để lắng dịu tâm trí.`,
+        steps: [
+          `Mở lớp bao bì giấy kraft thân thiện môi trường, lấy túi vải thảo mộc ra và lắc nhẹ để đánh thức hương thơm tự nhiên.`,
+          `Treo tại bàn học, góc làm việc, đầu giường, tủ quần áo hoặc mang theo trong hành trang du lịch để không gian thêm dễ chịu.`,
+          `Khi hương dịu dần sau một thời gian sử dụng, bóp nhẹ phần thảo mộc bên trong hoặc thay lõi thảo mộc mới để tiếp tục tái sử dụng vỏ túi vải.`
+        ],
+        safety: `Để túi thơm ở nơi khô ráo, tránh ẩm ướt trực tiếp; để xa tầm tay trẻ nhỏ để tránh trẻ cho vào miệng.`
+      },
+      {
+        name: `Gói xông “Thiện – Thông – Thảo”`,
+        badge: `Túi lọc tiện lợi • Xông thư giãn`,
+        minutes: 10,
+        timerDesc: `Thời gian gợi ý 10 phút xông hơi ấm áp giúp giải tỏa căng thẳng sau giờ học tập, làm việc.`,
+        steps: [
+          `Cho 1 túi lọc Gói xông “Thiện – Thông – Thảo” vào tô hoặc chậu nhỏ chứa khoảng 500–700 ml nước sôi, đậy hờ 3–5 phút cho thảo mộc tỏa hương.`,
+          `Đặt tô nước trên mặt phẳng chắc chắn, giữ khuôn mặt cách mặt nước một khoảng an toàn rồi hít thở đều đặn làn hơi ấm.`,
+          `Sau khi kết thúc, có thể giữ phần bã thảo mộc trong túi lọc để ủ làm phân bón cho chậu cây xanh tại nhà.`
+        ],
+        safety: `Luôn giữ khoảng cách hợp lý để hơi nước nóng không gây bỏng da; ngưng xông ngay nếu cảm thấy quá nóng, chóng mặt hoặc mẫn cảm với mùi thảo mộc. Sản phẩm hỗ trợ thư giãn, không thay thế thuốc chữa bệnh.`
+      },
+      {
+        name: `Ngâm chân “Thiên Am Dược”`,
+        badge: `Túi lọc tiện lợi • Chăm sóc đôi chân`,
+        minutes: 15,
+        timerDesc: `Thời gian gợi ý 15 phút ngâm chân thư thái sau hành trình đi bộ tham quan di sản.`,
+        steps: [
+          `Thả 1 túi lọc Ngâm chân “Thiên Am Dược” vào chậu nước sôi (khoảng 1–1,5 lít) trong 5 phút để các tinh chất hương thảo mộc hòa quyện.`,
+          `Chế thêm nước nguội vừa đủ ngập mắt cá chân, dùng mu bàn tay kiểm tra độ ấm dễ chịu trước khi đặt chân vào ngâm.`,
+          `Thư giãn từ 10–15 phút, lau khô chân bằng khăn sạch. Phần bã thảo mộc sau khi ngâm được tận dụng làm phân bón chăm cây xanh.`
+        ],
+        safety: `Không dùng nước quá nóng để tránh bỏng rát; tránh ngâm khi bàn chân đang có vết thương hở hoặc trầy xước. Thận trọng và tham khảo ý kiến chuyên môn nếu bạn có bệnh lý đặc biệt về tuần hoàn hoặc da nhạy cảm.`
+      }
+    ];
+
+    const CYCLE_STEPS = [
+      {
+        title: `01. Nguồn nguyên liệu chuẩn tại Thánh Dược Viên`,
+        desc: `Nhóm Thiên Am Dược đồng hành cùng HTX Nguyễn Minh Không và các hộ trồng dược liệu địa phương trong việc thu hái, sơ chế, sao phơi theo tiêu chuẩn chung — vừa đảm bảo chất lượng nguyên liệu, vừa mở ra sinh kế bền vững cho bà con.`
+      },
+      {
+        title: `02. Bao bì giấy kraft, túi vải & túi lọc tiện lợi`,
+        desc: `Thay thế bao bì nhựa khó phân hủy bằng giấy kraft mộc mạc và túi vải khéo léo. Thiết kế túi lọc giúp du khách sử dụng nhanh gọn mà vẫn giữ trọn hương vị thảo mộc tự nhiên.`
+      },
+      {
+        title: `03. Trải nghiệm thư giãn & tái sử dụng túi thơm`,
+        desc: `Từ lớp học Trường THPT Gia Viễn B đến hành trang của du khách thập phương, mỗi sản phẩm mang lại phút giây thư thái và lời nhắc về lối sống tích thiện, thân thiện với môi trường.`
+      },
+      {
+        title: `04. Tận dụng bã ngâm chân, bã xông làm phân bón`,
+        desc: `Sau khi ngâm chân hoặc xông thư giãn, phần bã thảo mộc tự nhiên không bị bỏ phí mà được thu gom, ủ làm nguồn phân bón hữu cơ lành tính cho cây xanh.`
+      },
+      {
+        title: `05. Bón lại cho cây dược liệu trong Thánh Dược Viên`,
+        desc: `Nguồn phân bón từ bã thảo mộc quay trở lại nuôi dưỡng những luống cây thuốc trong Thánh Dược Viên, khép kín một vòng tuần hoàn xanh đầy trách nhiệm với thiên nhiên và quê hương.`
+      }
+    ];
+
+    const TOUR_STATIONS = [
+      {
+        code: `TRẠM 01`,
+        name: `Đền Thánh Nguyễn`,
+        duration: `Gợi ý 30–45 phút`,
+        summary: `Chiêm bái không gian cổ kính, ban thờ và tìm hiểu câu chuyện Thiền sư Nguyễn Minh Không cùng câu truyền tụng “Đại Hữu sinh vương, Điềm Dương sinh thánh”.`,
+        activity: `Quét mã QR tại cổng thông tin để nghe Chương 01 về cội nguồn di sản.`
+      },
+      {
+        code: `TRẠM 02`,
+        name: `Thung lũng đá Đá Hàn`,
+        duration: `Gợi ý 30 phút`,
+        summary: `Ngắm nhìn cảnh quan núi đá vôi hùng vĩ bao quanh vùng sinh thái dược liệu bản địa — nơi lưu giữ dấu chân điền dã của năm học sinh Trường THPT Gia Viễn B.`,
+        activity: `Hít thở không khí trong lành và khám phá 6 loài thảo mộc đặc trưng của thung lũng.`
+      },
+      {
+        code: `TRẠM 03`,
+        name: `Thánh Dược Viên (HTX Nguyễn Minh Không)`,
+        duration: `Gợi ý 45 phút`,
+        summary: `Gặp gỡ các cô bác HTX Nguyễn Minh Không, tìm hiểu cách nhận biết cây thuốc, xem quy trình sao phơi và tận mắt thấy bã thảo mộc được bón tiếp cho cây xanh.`,
+        activity: `Trải nghiệm phân loại lá thuốc và tìm hiểu mô hình liên kết sinh kế địa phương.`
+      },
+      {
+        code: `TRẠM 04`,
+        name: `Không gian trải nghiệm Thiên Am Dược`,
+        duration: `Gợi ý 25–30 phút`,
+        summary: `Nghỉ chân thưởng hương Túi thơm “Thiện”, trải nghiệm hơi ấm Gói xông hoặc ngâm chân thư giãn sau quãng đường tham quan di sản.`,
+        activity: `Đánh dấu hoàn thành hành trình và mang câu chuyện quê hương về cùng mã QR trên bao bì.`
+      }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE
+       ========================================================================= */
+    const appState = {
+      currentChapter: 0,
+      currentHerb: 0,
+      currentProduct: 0,
+      currentCycle: 0,
+      currentStation: 0,
+      visitedStations: [],
+      notes: []
+    };
+
+    function getPersistableState() {
+      return {
+        visitedStations: appState.visitedStations,
+        notes: appState.notes,
+        currentProduct: appState.currentProduct
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(getPersistableState());
+        }
+      } catch (err) {
+        /* Graceful fallback when previewed outside host */
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.visitedStations)) {
+              appState.visitedStations = saved.visitedStations;
+            }
+            if (Array.isArray(saved.notes)) {
+              appState.notes = saved.notes;
+            }
+            if (typeof saved.currentProduct === 'number' && saved.currentProduct >= 0 && saved.currentProduct < PRODUCTS.length) {
+              appState.currentProduct = saved.currentProduct;
+            }
+          }
+        }
+      } catch (err) {
+        /* Ignore in standalone preview */
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION HELPER
+       ========================================================================= */
+    function jumpToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function handleKeyActivate(evt, fn, arg) {
+      if (evt && (evt.key === 'Enter' || evt.key === ' ')) {
+        evt.preventDefault();
+        if (typeof fn === 'function') fn(arg);
+      }
+    }
+
+    /* =========================================================================
+       AUDIO STORYTELLER (Web Speech API + Web Audio Pentatonic Ambient)
+       ========================================================================= */
+    let isStoryPlaying = false;
+    let currentLineIdx = 0;
+    let speechRate = 1;
+    let fallbackTimer = null;
+    let isAmbientPlaying = false;
+    let audioCtx = null;
+    let ambientTimer = null;
+
+    function renderChapter() {
+      const ch = STORY_CHAPTERS[appState.currentChapter];
+      if (!ch) return;
+
+      for (let i = 0; i < STORY_CHAPTERS.length; i++) {
+        const btn = document.getElementById(`chap-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === appState.currentChapter);
+      }
+
+      const metaEl = document.getElementById('active-chapter-meta');
+      const titleEl = document.getElementById('active-chapter-title');
+      const transEl = document.getElementById('story-transcript');
+      const barEl = document.getElementById('story-progress-bar');
+
+      if (metaEl) metaEl.textContent = ch.meta;
+      if (titleEl) titleEl.textContent = ch.title;
+
+      if (transEl) {
+        transEl.innerHTML = ch.lines.map((line, idx) => {
+          const activeClass = isStoryPlaying && idx === currentLineIdx ? 'is-speaking' : '';
+          return `<p class="transcript-line ${activeClass}" id="story-line-${idx}">${line}</p>`;
+        }).join('');
+      }
+
+      if (barEl) {
+        const pct = isStoryPlaying ? Math.round(((currentLineIdx + 1) / ch.lines.length) * 100) : 0;
+        barEl.style.width = `${pct}%`;
+      }
+    }
+
+    function updatePlayControlsUI() {
+      const label = document.getElementById('play-btn-label');
+      const chip = document.getElementById('audio-status-chip');
+      if (label) {
+        label.textContent = isStoryPlaying ? `Tạm dừng lời kể` : `Nghe kể chuyện`;
+      }
+      if (chip) {
+        chip.textContent = isStoryPlaying
+          ? `Đang kể Chương 0${appState.currentChapter + 1}`
+          : `Sẵn sàng phát • 4 chương`;
+      }
+    }
+
+    function stopStoryPlayback() {
+      isStoryPlaying = false;
+      currentLineIdx = 0;
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updatePlayControlsUI();
+      renderChapter();
+    }
+
+    function selectChapter(idx) {
+      if (idx < 0 || idx >= STORY_CHAPTERS.length) return;
+      const wasPlaying = isStoryPlaying;
+      stopStoryPlayback();
+      appState.currentChapter = idx;
+      renderChapter();
+      if (wasPlaying) {
+        startStoryPlayback();
+      }
+    }
+
+    function changeSpeechRate(val) {
+      speechRate = parseFloat(val) || 1;
+      if (isStoryPlaying) {
+        const savedLine = currentLineIdx;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        currentLineIdx = savedLine;
+        speakNextLine();
+      }
+    }
+
+    function findVietnameseVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('vi')) || null;
+    }
+
+    function speakNextLine() {
+      if (!isStoryPlaying) return;
+      const ch = STORY_CHAPTERS[appState.currentChapter];
+      if (!ch) return;
+
+      if (currentLineIdx >= ch.lines.length) {
+        if (appState.currentChapter < STORY_CHAPTERS.length - 1) {
+          appState.currentChapter += 1;
+          currentLineIdx = 0;
+          renderChapter();
+          speakNextLine();
+        } else {
+          stopStoryPlayback();
+          const chip = document.getElementById('audio-status-chip');
+          if (chip) chip.textContent = `Đã kể xong 4 chương`;
+        }
+        return;
+      }
+
+      renderChapter();
+      updatePlayControlsUI();
+      const lineText = ch.lines[currentLineIdx];
+      const viVoice = findVietnameseVoice();
+      const noteEl = document.getElementById('voice-support-note');
+
+      if ('speechSynthesis' in window && viVoice) {
+        if (noteEl) {
+          noteEl.textContent = `Đang phát bằng giọng đọc tiếng Việt (${viVoice.name}) kết hợp chữ chạy đồng bộ.`;
+        }
+        const utter = new SpeechSynthesisUtterance(lineText);
+        utter.voice = viVoice;
+        utter.lang = 'vi-VN';
+        utter.rate = speechRate;
+        utter.pitch = 1;
+        utter.onend = () => {
+          if (!isStoryPlaying) return;
+          currentLineIdx += 1;
+          speakNextLine();
+        };
+        utter.onerror = () => {
+          scheduleTimedLineAdvance(lineText);
+        };
+        window.speechSynthesis.speak(utter);
+      } else {
+        if (noteEl) {
+          noteEl.textContent = `Thiết bị chưa cài giọng đọc tiếng Việt hệ thống — trình phát tự động chạy chữ theo nhịp đọc chậm rãi kèm âm hưởng dân gian nền.`;
+        }
+        scheduleTimedLineAdvance(lineText);
+      }
+    }
+
+    function scheduleTimedLineAdvance(text) {
+      if (!isStoryPlaying) return;
+      const words = text.split(/\s+/).length;
+      const ms = Math.max(3200, Math.round((words * 340) / speechRate));
+      fallbackTimer = setTimeout(() => {
+        if (!isStoryPlaying) return;
+        currentLineIdx += 1;
+        speakNextLine();
+      }, ms);
+    }
+
+    function startStoryPlayback() {
+      isStoryPlaying = true;
+      currentLineIdx = 0;
+      if (!isAmbientPlaying) {
+        startAmbientMusic();
+      }
+      speakNextLine();
+    }
+
+    function toggleStoryPlayback() {
+      if (isStoryPlaying) {
+        stopStoryPlayback();
+      } else {
+        startStoryPlayback();
+      }
+    }
+
+    /* Web Audio Pentatonic Ambient (Vietnamese folk scale: D - E - G - A - C) */
+    const PENTATONIC_FREQS = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+    const FOLK_PATTERN = [0, 2, 3, 5, 3, 2, 1, 0, 2, 4, 3, 2];
+    let folkStep = 0;
+
+    function playPluckNote(freq, durationSec) {
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + durationSec + 0.05);
+    }
+
+    function startAmbientMusic() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        isAmbientPlaying = true;
+        updateAmbientBtnUI();
+
+        if (ambientTimer) clearInterval(ambientTimer);
+        playPluckNote(PENTATONIC_FREQS[FOLK_PATTERN[folkStep % FOLK_PATTERN.length]], 2.1);
+        folkStep += 1;
+
+        ambientTimer = setInterval(() => {
+          if (!isAmbientPlaying) return;
+          const idx = FOLK_PATTERN[folkStep % FOLK_PATTERN.length];
+          playPluckNote(PENTATONIC_FREQS[idx], 2.2);
+          folkStep += 1;
+        }, 1250);
+      } catch (err) {
+        isAmbientPlaying = false;
+        updateAmbientBtnUI();
+      }
+    }
+
+    function stopAmbientMusic() {
+      isAmbientPlaying = false;
+      if (ambientTimer) {
+        clearInterval(ambientTimer);
+        ambientTimer = null;
+      }
+      updateAmbientBtnUI();
+    }
+
+    function updateAmbientBtnUI() {
+      const label = document.getElementById('ambient-btn-label');
+      if (label) {
+        label.textContent = isAmbientPlaying ? `Tắt âm hưởng dân gian` : `Bật âm hưởng dân gian`;
+      }
+    }
+
+    function toggleAmbientMusic() {
+      if (isAmbientPlaying) {
+        stopAmbientMusic();
+      } else {
+        startAmbientMusic();
+      }
+    }
+
+    /* =========================================================================
+       HERB ATLAS
+       ========================================================================= */
+    function selectHerb(idx) {
+      if (idx < 0 || idx >= HERBS.length) return;
+      appState.currentHerb = idx;
+      for (let i = 0; i < HERBS.length; i++) {
+        const btn = document.getElementById(`herb-btn-${i}`);
+        if (btn) btn.classList.toggle('is-selected', i === idx);
+      }
+      renderHerbDetail();
+    }
+
+    function renderHerbDetail() {
+      const herb = HERBS[appState.currentHerb];
+      const panel = document.getElementById('herb-detail-panel');
+      if (!herb || !panel) return;
+
+      panel.innerHTML = `
+        <div style="display: flex; align-items: center; gap: var(--space-md);">
+          <div style="background: var(--background); padding: var(--space-sm); border-radius: var(--rounded); flex-shrink: 0;">
+            ${herb.svgIcon}
+          </div>
+          <div>
+            <p class="mono-label" style="margin: 0;">HỒ SƠ THẢO MỘC THÁNH DƯỢC VIÊN</p>
+            <h4 class="subhead" style="margin-top: 2px;">${herb.name}</h4>
+          </div>
+        </div>
+        <div style="display: grid; gap: var(--space-sm);">
+          <p class="prose" style="font-size: 0.96rem;"><strong>Bộ phận &amp; sơ chế:</strong> ${herb.part}.</p>
+          <p class="prose" style="font-size: 0.96rem;"><strong>Đặc trưng hương sắc:</strong> ${herb.aroma}.</p>
+          <p class="prose" style="font-size: 0.96rem;"><strong>Hiện diện trong sản phẩm:</strong> ${herb.products}.</p>
+          <p class="muted-prose" style="font-size: 0.93rem;">${herb.craftNote}</p>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       PRODUCTS & RELAXATION TIMER
+       ========================================================================= */
+    let ritualSecondsLeft = 10 * 60;
+    let ritualInterval = null;
+    let isTimerRunning = false;
+
+    function selectProduct(idx) {
+      if (idx < 0 || idx >= PRODUCTS.length) return;
+      appState.currentProduct = idx;
+
+      for (let i = 0; i < PRODUCTS.length; i++) {
+        const card = document.getElementById(`prod-card-${i}`);
+        if (card) card.classList.toggle('is-selected', i === idx);
+      }
+
+      stopRitualTimer();
+      ritualSecondsLeft = PRODUCTS[idx].minutes * 60;
+      renderProductGuide();
+      renderTimerDisplay();
+      persistState();
+    }
+
+    function renderProductGuide() {
+      const prod = PRODUCTS[appState.currentProduct];
+      const container = document.getElementById('guide-steps-container');
+      const badge = document.getElementById('timer-product-badge');
+      const caption = document.getElementById('timer-caption');
+
+      if (!prod || !container) return;
+
+      if (badge) badge.textContent = prod.name;
+      if (caption) caption.textContent = prod.timerDesc;
+
+      const stepsHtml = prod.steps.map((st, idx) => `
+        <li class="step-item">
+          <span class="step-num">0${idx + 1}</span>
+          <p class="prose" style="font-size: 0.97rem;">${st}</p>
+        </li>
+      `).join('');
+
+      container.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+          <h3 class="subhead">Hướng dẫn sử dụng: ${prod.name}</h3>
+          <span class="btn-pill-tag is-green">${prod.badge}</span>
+        </div>
+        <ol class="step-list">${stepsHtml}</ol>
+        <div class="safety-box">
+          <span class="mono-label" style="color: var(--tertiary);">LƯU Ý AN TOÀN KHI SỬ DỤNG</span>
+          <p class="muted-prose" style="font-size: 0.93rem;">${prod.safety}</p>
+        </div>
+      `;
+    }
+
+    function formatClock(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      const mStr = mins < 10 ? `0${mins}` : `${mins}`;
+      const sStr = secs < 10 ? `0${secs}` : `${secs}`;
+      return `${mStr}:${sStr}`;
+    }
+
+    function renderTimerDisplay() {
+      const disp = document.getElementById('timer-display');
+      const btnLabel = document.getElementById('timer-btn-label');
+      if (disp) disp.textContent = formatClock(ritualSecondsLeft);
+      if (btnLabel) btnLabel.textContent = isTimerRunning ? `Tạm dừng` : `Bắt đầu đếm giờ`;
+    }
+
+    function stopRitualTimer() {
+      isTimerRunning = false;
+      if (ritualInterval) {
+        clearInterval(ritualInterval);
+        ritualInterval = null;
+      }
+      renderTimerDisplay();
+    }
+
+    function playGentleBell() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playPluckNote(523.25, 2.5);
+        setTimeout(() => playPluckNote(659.25, 2.8), 320);
+      } catch (err) {
+        /* Safe ignore */
+      }
+    }
+
+    function toggleRitualTimer() {
+      const msg = document.getElementById('timer-status-msg');
+      if (isTimerRunning) {
+        stopRitualTimer();
+        if (msg) msg.textContent = `Đã tạm dừng.`;
+        return;
+      }
+
+      if (ritualSecondsLeft <= 0) {
+        ritualSecondsLeft = PRODUCTS[appState.currentProduct].minutes * 60;
+      }
+      isTimerRunning = true;
+      if (msg) msg.textContent = `Đang đếm giờ thư giãn…`;
+      renderTimerDisplay();
+
+      ritualInterval = setInterval(() => {
+        if (ritualSecondsLeft > 0) {
+          ritualSecondsLeft -= 1;
+          renderTimerDisplay();
+        }
+        if (ritualSecondsLeft <= 0) {
+          stopRitualTimer();
+          playGentleBell();
+          if (msg) msg.textContent = `Hoàn tất thời gian thư giãn! Hãy tận hưởng cảm giác nhẹ nhàng.`;
+        }
+      }, 1000);
+    }
+
+    function resetRitualTimer() {
+      stopRitualTimer();
+      ritualSecondsLeft = PRODUCTS[appState.currentProduct].minutes * 60;
+      renderTimerDisplay();
+      const msg = document.getElementById('timer-status-msg');
+      if (msg) msg.textContent = ``;
+    }
+
+    /* =========================================================================
+       GREEN CIRCULAR ECONOMY DIAGRAM
+       ========================================================================= */
+    function selectCycleStep(idx) {
+      if (idx < 0 || idx >= CYCLE_STEPS.length) return;
+      appState.currentCycle = idx;
+
+      for (let i = 0; i < CYCLE_STEPS.length; i++) {
+        const btn = document.getElementById(`cycle-btn-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === idx);
+
+        const node = document.getElementById(`cycle-node-${i}`);
+        if (node) {
+          const circle = node.querySelector('circle');
+          const texts = node.querySelectorAll('text');
+          const isAct = i === idx;
+          if (circle) {
+            circle.setAttribute('fill', isAct ? 'var(--primary)' : 'var(--surface-container-high)');
+            circle.setAttribute('stroke', isAct ? 'var(--background)' : (i >= 3 ? 'var(--tertiary)' : 'var(--primary)'));
+          }
+          texts.forEach((t) => {
+            t.setAttribute('fill', isAct ? 'var(--on-primary)' : 'var(--on-surface)');
+          });
+        }
+      }
+
+      const box = document.getElementById('cycle-detail-box');
+      const step = CYCLE_STEPS[idx];
+      if (box && step) {
+        box.innerHTML = `
+          <span class="mono-label">CHI TIẾT CHẶNG 0${idx + 1}</span>
+          <h3 class="subhead" style="margin: var(--space-xs) 0 var(--space-sm) 0;">${step.title}</h3>
+          <p class="prose" style="font-size: 0.96rem;">${step.desc}</p>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       TOUR STATIONS & VISITOR PASSPORT
+       ========================================================================= */
+    function selectTourStation(idx) {
+      if (idx < 0 || idx >= TOUR_STATIONS.length) return;
+      appState.currentStation = idx;
+      renderTourStations();
+    }
+
+    function toggleStationVisited(idx) {
+      const pos = appState.visitedStations.indexOf(idx);
+      if (pos >= 0) {
+        appState.visitedStations.splice(pos, 1);
+      } else {
+        appState.visitedStations.push(idx);
+      }
+      renderTourStations();
+      persistState();
+    }
+
+    function renderTourStations() {
+      const listEl = document.getElementById('tour-station-list');
+      const badgeEl = document.getElementById('passport-progress-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `Đã ghé ${appState.visitedStations.length} / ${TOUR_STATIONS.length} trạm`;
+      }
+
+      for (let i = 0; i < TOUR_STATIONS.length; i++) {
+        const dot = document.getElementById(`map-dot-${i}`);
+        if (dot) {
+          const isVisited = appState.visitedStations.includes(i);
+          const isCurrent = appState.currentStation === i;
+          dot.setAttribute('fill', isVisited || isCurrent ? 'var(--primary)' : 'var(--surface-container-high)');
+          dot.setAttribute('stroke', isCurrent ? 'var(--tertiary)' : 'var(--background)');
+          const parent = dot.parentElement;
+          if (parent) {
+            const numTxt = parent.querySelector('text');
+            if (numTxt) {
+              numTxt.setAttribute('fill', isVisited || isCurrent ? 'var(--on-primary)' : 'var(--on-surface)');
+            }
+          }
+        }
+      }
+
+      if (!listEl) return;
+      listEl.innerHTML = TOUR_STATIONS.map((st, idx) => {
+        const isCurrent = appState.currentStation === idx;
+        const isVisited = appState.visitedStations.includes(idx);
+        return `
+          <article class="station-card ${isCurrent ? 'is-active' : ''}">
+            <div class="station-head">
+              <div style="cursor: pointer;" onclick="selectTourStation(${idx})">
+                <span class="mono-label">${st.code} • ${st.duration}</span>
+                <h3 class="subhead" style="margin-top: 2px;">${st.name}</h3>
+              </div>
+              <button type="button" class="btn ${isVisited ? 'btn-primary' : 'btn-secondary'}" style="min-height: 44px; padding: var(--space-xs) var(--space-md);" onclick="toggleStationVisited(${idx})">
+                ${isVisited ? 'Đã check-in' : 'Đánh dấu đã ghé'}
+              </button>
+            </div>
+            <p class="prose" style="font-size: 0.94rem;">${st.summary}</p>
+            <p class="muted-prose" style="font-size: 0.88rem;"><strong>Hoạt động gợi ý:</strong> ${st.activity}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function showPassportMessage(text, isError) {
+      const box = document.getElementById('passport-feedback');
+      if (!box) return;
+      box.textContent = text;
+      box.style.background = isError ? 'var(--tertiary-container)' : 'var(--primary-container)';
+      box.style.color = isError ? 'var(--on-tertiary-container)' : 'var(--on-primary-container)';
+      box.classList.add('is-visible');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function saveVisitorReflection(evt) {
+      if (evt) evt.preventDefault();
+      const nameInput = document.getElementById('visitor-name');
+      const favInput = document.getElementById('visitor-fav');
+      const noteInput = document.getElementById('visitor-note');
+
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      const favVal = favInput ? favInput.value : PRODUCTS[0].name;
+      const noteVal = noteInput ? noteInput.value.trim() : '';
+
+      if (noteVal.length < 6) {
+        showPassportMessage(`Vui lòng viết đôi dòng cảm nhận (tối thiểu 6 ký tự) trước khi lưu vào nhật ký.`, true);
+        return;
+      }
+
+      const entry = {
+        author: nameVal || `Du khách ghé thăm`,
+        product: favVal,
+        message: noteVal,
+        date: new Date().toLocaleDateString('vi-VN')
+      };
+
+      appState.notes.unshift(entry);
+      if (appState.notes.length > 8) appState.notes = appState.notes.slice(0, 8);
+
+      if (noteInput) noteInput.value = '';
+      renderSavedNotes();
+      persistState();
+      showPassportMessage(`Đã lưu cảm nhận của bạn vào nhật ký chuyến đi “Về miền Thánh dược Minh Không”.`, false);
+    }
+
+    function renderSavedNotes() {
+      const wrap = document.getElementById('saved-notes-container');
+      if (!wrap) return;
+
+      if (appState.notes.length === 0) {
+        wrap.innerHTML = `
+          <div class="note-entry">
+            <span class="mono-label">NHẬT KÝ TRỐNG</span>
+            <p class="muted-prose" style="font-size: 0.92rem;">
+              Chưa có ghi chú nào được lưu trong phiên của bạn. Hãy đánh dấu các trạm đã tham quan ở bản đồ phía trên hoặc viết vài dòng cảm nhận gửi tặng nhóm học sinh THPT Gia Viễn B.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = appState.notes.map((n) => `
+        <article class="note-entry">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs);">
+            <strong>${escapeHtml(n.author)}</strong>
+            <span class="mono-label">${escapeHtml(n.date)} • ${escapeHtml(n.product)}</span>
+          </div>
+          <p class="prose" style="font-size: 0.95rem;">${escapeHtml(n.message)}</p>
+        </article>
+      `).join('');
+    }
+
+    function resetPassportState(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Nhấn lần nữa để xác nhận đặt lại`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Đặt lại dấu chân`;
+      }
+      appState.visitedStations = [];
+      appState.notes = [];
+      renderTourStations();
+      renderSavedNotes();
+      persistState();
+      showPassportMessage(`Đã đặt lại danh sách điểm check-in và nhật ký hành trình.`, false);
+    }
+
+    function exportTravelHandbook() {
+      const visitedNames = appState.visitedStations.map((i) => TOUR_STATIONS[i] ? TOUR_STATIONS[i].name : '').filter(Boolean);
+      const lines = [
+        `THIÊN AM DƯỢC — GÌN GIỮ TINH HOA, NÂNG TẦM THẢO DƯỢC`,
+        `Cẩm nang du khách tour "Về miền Thánh dược Minh Không"`,
+        `Trường THPT Gia Viễn B & Hợp tác xã Nguyễn Minh Không`,
+        `====================================================`,
+        ``,
+        `1. CÂU CHUYỆN DI SẢN`,
+        `- Đền Thánh Nguyễn: Gắn liền với Thiền sư Nguyễn Minh Không và câu truyền tụng "Đại Hữu sinh vương, Điềm Dương sinh thánh".`,
+        `- Vùng dược liệu: Thung lũng đá Đá Hàn & khu vườn Thánh Dược Viên.`,
+        `- 6 vị thảo mộc chủ đạo: Ngải cứu, Gừng, Quế chi, Sả, Lá lốt, Trà hoa vàng.`,
+        ``,
+        `2. BA SẢN PHẨM CHỦ ĐẠO & HƯỚNG DẪN`,
+        ...PRODUCTS.map((p) => `- ${p.name}: ${p.steps.join(' ')} Lưu ý: ${p.safety}`),
+        ``,
+        `3. VÒNG TUẦN HOÀN XANH`,
+        `- Bao bì giấy kraft, túi vải mộc mạc và túi thơm tái sử dụng.`,
+        `- Tận dụng bã thảo mộc sau ngâm/xông làm phân bón chăm bón lại cây thuốc trong Thánh Dược Viên.`,
+        ``,
+        `4. DẤU CHÂN HÀNH TRÌNH CỦA BẠN`,
+        `- Các trạm đã ghé: ${visitedNames.length > 0 ? visitedNames.join(', ') : 'Chưa đánh dấu'}`
+      ];
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'cam-nang-thien-am-duoc.txt'
+        });
+        showPassportMessage(`Đang tải xuống cẩm nang thảo mộc Thiên Am Dược (.txt).`, false);
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cam-nang-thien-am-duoc.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showPassportMessage(`Đã tạo tệp cẩm nang thảo mộc Thiên Am Dược (.txt).`, false);
+      }
+    }
+
+    /* =========================================================================
+       INIT & SCROLL REVEAL
+       ========================================================================= */
+    function initScrollReveal() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach((s) => s.classList.add('is-visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.1 });
+      sections.forEach((el) => io.observe(el));
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+
+      renderChapter();
+      selectHerb(0);
+      selectProduct(appState.currentProduct);
+      selectCycleStep(0);
+      renderTourStations();
+      renderSavedNotes();
+      initScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          findVietnameseVoice();
+        };
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
